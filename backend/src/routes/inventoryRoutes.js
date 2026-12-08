@@ -1,0 +1,10 @@
+import { Router } from 'express';
+import { createInventory, deleteInventory, listInventory, updateInventory } from '../controllers/inventoryController.js';
+import { allowRoles, protect } from '../middleware/auth.js';
+const router = Router();
+router.use(protect);
+router.get('/', listInventory);
+router.post('/', allowRoles('ADMIN'), createInventory);
+router.patch('/:id', allowRoles('ADMIN'), updateInventory);
+router.delete('/:id', allowRoles('ADMIN'), deleteInventory);
+export default router;
