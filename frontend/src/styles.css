@@ -3,3 +3,515 @@
 .auth-screen{min-height:100vh;display:grid;grid-template-columns:1.02fr .98fr;background:#fff}.auth-visual{background:#142b4a;position:relative;padding:42px 8%;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}.auth-visual:after{content:'';position:absolute;width:550px;height:550px;border:1px solid #ffffff12;border-radius:50%;right:-240px;bottom:-250px;box-shadow:0 0 0 55px #ffffff08,0 0 0 110px #ffffff06,0 0 0 165px #ffffff04}.auth-brand{position:relative;z-index:1}.visual-copy{position:relative;z-index:1;max-width:530px;margin:0 auto;width:100%}.visual-copy h1{font:800 clamp(32px,4vw,52px)/1.15 Manrope,sans-serif;color:#fff;letter-spacing:-2px;margin:19px 0}.visual-copy h1 em{font-style:normal;color:#8db6e5}.visual-copy p{font-size:14px;line-height:1.8;color:#a8bad0;max-width:400px}.visual-stats{display:flex;gap:50px;margin-top:54px}.visual-stats div{display:grid;gap:5px}.visual-stats b{font:800 22px Manrope;color:#e8f1fc}.visual-stats span{font-size:10px;color:#91a9c4;letter-spacing:1px;text-transform:uppercase}.visual-footer{position:relative;z-index:1;color:#a9bbd1;font-size:11px;display:flex;align-items:center;gap:8px}.auth-panel{display:grid;place-items:center;padding:40px}.auth-card{width:min(100%,370px)}.mobile-brand{display:none}.auth-card .eyebrow{display:block;margin-bottom:10px}.auth-card h2{font:800 27px Manrope,sans-serif;letter-spacing:-1px;margin:0 0 7px;color:#1e334b}.auth-card>.muted{font-size:12px;color:#8a98a8;margin:0 0 29px}.auth-form{display:grid;gap:17px}.auth-form label{font-size:11px}.auth-form input{padding:12px}.auth-switch{text-align:center;font-size:11px;color:#8492a2;margin-top:23px}.auth-switch button{border:0;background:transparent;color:#315e91;font-weight:700}.auth-foot{border-top:1px solid #edf0f4;margin-top:42px;padding-top:17px;text-align:center;color:#a1acb8;font-size:9px;line-height:1.6}
 @media(max-width:1050px){.sidebar{width:215px}.main-area{margin-left:215px}.content{padding:30px 25px}.stats-grid{grid-template-columns:repeat(2,1fr)}.dashboard-grid{grid-template-columns:1fr}.auth-screen{grid-template-columns:.85fr 1.15fr}.auth-visual{padding:35px 7%}}
 @media(max-width:700px){.sidebar{position:static;width:100%;height:auto;padding:13px 16px;flex-direction:row;align-items:center}.brand small,.workspace-label,.sidebar nav,.sidebar-bottom{display:none}.main-area{margin-left:0}.topbar{height:50px;padding:0 17px}.top-user{display:none}.content{padding:25px 15px}.page-heading{align-items:flex-start;flex-direction:column;margin-bottom:20px}.page-heading h1{font-size:24px}.heading-actions{width:100%}.stats-grid{gap:9px}.stat-card{padding:14px}.stat-value{font-size:23px}.stat-label{font-size:8px}.stat-detail{font-size:9px}.panel{padding:15px 12px}.panel-head{align-items:flex-start}.dashboard-grid{gap:12px}.auth-screen{display:block}.auth-visual{display:none}.auth-panel{min-height:100vh;padding:28px 24px}.mobile-brand{display:flex;margin-bottom:55px;color:#203a59}.mobile-brand .brand-mark{background:#eaf1fb}.auth-card{max-width:400px}.form-row{grid-template-columns:1fr}.inventory-toolbar{flex-direction:column}.search-wrap,.search-wrap input{width:100%}.table-wrap table{min-width:600px}.table-wrap:has(.empty-state){overflow:visible}.modal{padding:19px}.auth-card h2{font-size:24px}}
+
+/* =========================================
+   STOCKPILOT — CHARCOAL + TEAL THEME
+   Add this at the very end of styles.css
+========================================= */
+
+:root {
+  font-family: 'DM Sans', sans-serif;
+  color: #e5edf2;
+  background: #10191f;
+  color-scheme: dark;
+}
+
+body {
+  background: #10191f;
+  color: #e5edf2;
+}
+
+.app-shell,
+.main-area {
+  background: #10191f;
+}
+
+/* Sidebar */
+.sidebar {
+  background: #0b1318;
+  color: #d7e3e8;
+  border-right: 1px solid #24343c;
+}
+
+.brand-mark {
+  background: #12c9b0;
+  color: #071b1b;
+  border-radius: 12px;
+}
+
+.brand small {
+  color: #7e999d;
+}
+
+.workspace-label {
+  color: #668087;
+}
+
+.nav-link {
+  color: #91a7ad;
+  border-radius: 9px;
+  transition: .2s ease;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  background: #172b30;
+  color: #eafffb;
+}
+
+.nav-link.active {
+  box-shadow: inset 3px 0 #12c9b0;
+}
+
+.secure-note {
+  border-color: #263e42;
+  color: #b5c9c9;
+  background: #111f23;
+}
+
+.secure-note small,
+.profile-info small {
+  color: #789397;
+}
+
+.profile {
+  border-color: #26383d;
+}
+
+.avatar {
+  background: #17463f;
+  color: #66f0d8;
+}
+
+/* Top navigation */
+.topbar {
+  background: #121e24;
+  border-bottom-color: #26363d;
+  color: #c6d5d9;
+}
+
+.crumb {
+  color: #6d898e;
+}
+
+.crumb-sep {
+  color: #52666c;
+}
+
+.topbar b {
+  color: #e4eff0;
+}
+
+.top-user {
+  color: #8da5a8;
+}
+
+.online-dot {
+  background: #12c9a4;
+  box-shadow: 0 0 9px #12c9a455;
+}
+
+/* Main headings */
+.eyebrow {
+  color: #e5ae59;
+}
+
+.eyebrow.dark {
+  color: #12c9b0;
+}
+
+.page-heading h1 {
+  color: #edf5f5;
+}
+
+.page-heading p,
+.panel-head p {
+  color: #8da2a7;
+}
+
+/* Buttons */
+.primary-button {
+  background: #10bfa8;
+  color: #071b1b;
+  box-shadow: 0 3px 12px #10bfa822;
+}
+
+.primary-button:hover {
+  background: #35dec4;
+}
+
+.secondary-button {
+  background: #1a292f;
+  border-color: #34474e;
+  color: #d2e0e2;
+}
+
+.secondary-button:hover {
+  background: #22363c;
+}
+
+/* Dashboard cards and panels */
+.stat-card,
+.panel {
+  background: #17242a;
+  border: 1px solid #293a41;
+  border-radius: 13px;
+  box-shadow: 0 5px 18px #00000020;
+}
+
+.stat-card {
+  transition: transform .2s ease, border-color .2s ease;
+}
+
+.stat-card:hover {
+  transform: translateY(-3px);
+  border-color: #39736f;
+}
+
+.stat-icon.blue {
+  background: #183a40;
+  color: #53d8d0;
+}
+
+.stat-icon.amber {
+  background: #3b3020;
+  color: #efbd68;
+}
+
+.stat-icon.rose {
+  background: #3a2629;
+  color: #ed8985;
+}
+
+.stat-icon.green {
+  background: #193a32;
+  color: #61d6a5;
+}
+
+.stat-label {
+  color: #8ba1a5;
+}
+
+.stat-value {
+  color: #f0f7f5;
+}
+
+.stat-detail {
+  color: #82989c;
+}
+
+.panel-head h3 {
+  color: #e6f0ef;
+}
+
+/* Dashboard inventory rows */
+.stock-row {
+  border-top-color: #29383e;
+}
+
+.stock-avatar,
+.item-icon {
+  background: #20343a;
+  color: #64d8cc;
+}
+
+.stock-name b,
+.item-cell b,
+.request-item b {
+  color: #e0ebea;
+}
+
+.stock-name small,
+.item-cell small,
+.request-item small {
+  color: #82999d;
+}
+
+.stock-count b {
+  color: #dce9e7;
+}
+
+.stock-count small {
+  color: #82999d;
+}
+
+.text-button {
+  color: #35d6c2;
+}
+
+/* Tables */
+th {
+  color: #789196;
+  border-bottom-color: #304148;
+}
+
+td {
+  color: #b7c8c9;
+  border-bottom-color: #29383e;
+}
+
+tbody tr:hover {
+  background: #1d3035;
+}
+
+.mono {
+  color: #8ca5a8;
+}
+
+/* Request status badges */
+.status-badge.pending {
+  background: #3b3020;
+  color: #f0c16c;
+}
+
+.status-badge.approved {
+  background: #183a30;
+  color: #6cdbab;
+}
+
+.status-badge.rejected {
+  background: #3b2528;
+  color: #f08b88;
+}
+
+/* Review buttons */
+.approve-button {
+  background: #17372e;
+  border-color: #28644e;
+  color: #6cdbab;
+}
+
+.reject-button {
+  background: #3a2528;
+  border-color: #704044;
+  color: #f08b88;
+}
+
+.admin-note,
+.muted {
+  color: #81979b;
+}
+
+/* Search and inventory actions */
+.search-wrap {
+  background: #142228;
+  border-color: #34474e;
+  color: #8ca5a8;
+}
+
+.search-wrap input {
+  background: transparent;
+  color: #e5eeee;
+}
+
+.search-wrap input::placeholder {
+  color: #70878c;
+}
+
+.stock-status.available {
+  color: #65d7a6;
+}
+
+.stock-status.low {
+  color: #e9b65d;
+}
+
+.stock-status.out {
+  color: #ed8580;
+}
+
+.small-action {
+  background: #25363c;
+  color: #c5d8d8;
+}
+
+.small-action:hover {
+  background: #30464c;
+}
+
+.danger-text {
+  background: #3b2528;
+  color: #f08b88;
+}
+
+/* Empty states */
+.empty-state {
+  color: #8ca1a5;
+}
+
+.empty-icon {
+  background: #20343a;
+  color: #62d6ca;
+}
+
+.empty-state b {
+  color: #dce9e8;
+}
+
+/* Alerts */
+.alert.success {
+  background: #183a30;
+  color: #72dfb2;
+}
+
+.alert.error {
+  background: #3b2528;
+  color: #f08b88;
+}
+
+/* Forms and modal */
+.modal {
+  background: #17242a;
+  border: 1px solid #34474e;
+  color: #e5eeee;
+}
+
+.modal-head h2 {
+  color: #edf5f5;
+}
+
+.modal-head p {
+  color: #8da2a7;
+}
+
+.modal-form label,
+.auth-form label {
+  color: #a9bec0;
+}
+
+.modal-form input,
+.modal-form select,
+.modal-form textarea,
+.auth-form input {
+  background: #101b20;
+  border-color: #35474d;
+  color: #e5eeee;
+}
+
+.modal-form input::placeholder,
+.modal-form textarea::placeholder,
+.auth-form input::placeholder {
+  color: #71868b;
+}
+
+.modal-form input:focus,
+.modal-form select:focus,
+.modal-form textarea:focus,
+.auth-form input:focus {
+  border-color: #12c9b0;
+  box-shadow: 0 0 0 3px #12c9b022;
+}
+
+.stock-hint {
+  background: #1c3337;
+  color: #a6c7c4;
+}
+
+.icon-button:hover {
+  background: #263a40;
+  color: #45ddc7;
+}
+
+/* Login and registration screen */
+.auth-screen {
+  background: #10191f;
+}
+
+.auth-visual {
+  background: #0b171c;
+}
+
+.auth-visual:after {
+  border-color: #12c9b018;
+  box-shadow:
+    0 0 0 55px #12c9b00c,
+    0 0 0 110px #12c9b008,
+    0 0 0 165px #12c9b005;
+}
+
+.visual-copy h1 {
+  color: #eff8f6;
+}
+
+.visual-copy h1 em {
+  color: #16d3bb;
+}
+
+.visual-copy p {
+  color: #9bb2b4;
+}
+
+.visual-stats b {
+  color: #e8f7f3;
+}
+
+.visual-stats span,
+.visual-footer {
+  color: #8da9a9;
+}
+
+.auth-panel {
+  background: #121e24;
+}
+
+.auth-card h2 {
+  color: #edf5f5;
+}
+
+.auth-card > .muted {
+  color: #8da2a7;
+}
+
+.auth-switch {
+  color: #91a5a8;
+}
+
+.auth-switch button {
+  color: #25d6bf;
+}
+
+.auth-foot {
+  border-top-color: #2b3b41;
+  color: #81979b;
+}
+
+.mobile-brand {
+  color: #eaf5f2;
+}
+
+.mobile-brand .brand-mark {
+  background: #12c9b0;
+  color: #071b1b;
+}
+
+/* Loading screen */
+.loading-screen {
+  background: #10191f;
+  color: #9bb0b2;
+}
+
+.loader {
+  border-color: #2b4145;
+  border-top-color: #12c9b0;
+}
+
+/* Modal backdrop */
+.modal-backdrop {
+  background: #050c10c9;
+}
+
+/* Mobile refinements */
+@media (max-width: 700px) {
+  .sidebar {
+    background: #0b1318;
+    border-bottom: 1px solid #26383d;
+  }
+
+  .content {
+    background: #10191f;
+  }
+
+  .auth-panel {
+    background: #10191f;
+  }
+}
