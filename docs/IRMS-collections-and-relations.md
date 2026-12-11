@@ -74,6 +74,8 @@ The API form submits `itemId`, while the request records returned to the fronten
 - `1:M` means one document can be related to many documents.
 - Dashed relations represent references between collections; they are not SQL foreign-key constraints.
 
+## Entity Relationship Diagram
+
 ```mermaid
 erDiagram
     USERS {
@@ -81,9 +83,7 @@ erDiagram
         string name
         string email UK
         string passwordHash
-        string role "STAFF or ADMIN"
-        date createdAt
-        date updatedAt
+        string role
     }
 
     INVENTORY_ITEMS {
@@ -94,26 +94,23 @@ erDiagram
         string description
         int quantity
         string unit
-        bool active
-        date createdAt
-        date updatedAt
+        boolean active
     }
 
-    REQUESTS {
+    INVENTORY_REQUESTS {
         ObjectId _id PK
         ObjectId itemId FK
         ObjectId requestedBy FK
         int quantity
         string purpose
-        string status "PENDING, APPROVED, REJECTED"
+        string status
         string adminNote
-        date createdAt
-        date updatedAt
     }
 
-    USERS ||--o{ REQUESTS : "submits / requestedBy"
-    INVENTORY_ITEMS ||--o{ REQUESTS : "requested item / itemId"
+    USERS ||--o{ INVENTORY_REQUESTS : submits
+    INVENTORY_ITEMS ||--o{ INVENTORY_REQUESTS : requested_for
 ```
+
 
 ## 5. Relationship explanation
 
