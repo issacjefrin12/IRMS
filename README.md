@@ -175,16 +175,112 @@ All endpoints use the `/api` prefix. Protected endpoints require `Authorization:
 |---|---|---|---|
 | GET | `/api/health` | Public | API health check |
 
-## Database schema
+## Database models and collections
 
-### User
-- `name` (string), `email` (unique string), `password` (bcrypt hash), `role` (`STAFF` or `ADMIN`), timestamps
+The backend uses three Mongoose models. Each model defines the structure and validation rules for documents stored in MongoDB.
 
-### InventoryItem
-- `name`, `sku` (unique), `description`, `category`, `quantity` (non-negative integer), `unit`, `active`, timestamps
+### 1. User model (`User`)
 
-### InventoryRequest
-- `item` (InventoryItem reference), `requestedBy` (User reference), `quantity` (positive integer), `purpose`, `status` (`PENDING`, `APPROVED`, `REJECTED`), `reviewedBy`, `reviewedAt`, `adminNote`, timestamps
+Stores staff and administrator account information.
+
+| Field | Description |
+|---|---|
+| `_id` | MongoDB document identifier (primary key) |
+| `name` | User's name |
+| `email` | User's email address; unique |
+| `password` | Password hash generated using bcrypt |
+| `role` | User role: `STAFF` or `ADMIN` |
+| `createdAt`, `updatedAt` | Timestamps managed by Mongoose |
+
+### 2. InventoryItem model (`InventoryItem`)
+
+Stores the inventory products/items and their available stock.
+
+| Field | Description |
+|---|---|
+| `_id` | MongoDB document identifier (primary key) |
+| `name` | Inventory item name |
+| `sku` | Stock Keeping Unit; unique item code |
+| `description` | Item description |
+| `category` | Item category |
+| `quantity` | Available stock; non-negative integer |
+| `unit` | Unit used to measure the item |
+| `active` | Indicates whether the item is active |
+| `createdAt`, `updatedAt` | Timestamps managed by Mongoose |
+
+### 3. InventoryRequest model (`InventoryRequest`)
+
+Stores inventory requests submitted by staff and reviewed by administrators.
+
+| Field | Description |
+|---|---|
+| `_id` | MongoDB document identifier (primary key) |
+| `item` | Reference to the requested `InventoryItem` document |
+| `requestedBy` | Reference to the `User` who submitted the request |
+| `quantity` | Requested quantity; positive integer |
+| `purpose` | Reason for the request |
+| `status` | Request status: `PENDING`, `APPROVED`, or `REJECTED` |
+| `reviewedBy` | Reference to the administrator who reviewed the request |
+| `reviewedAt` | Date/time when the request was reviewed |
+| `adminNote` | Optional note from the administrator |
+| `createdAt`, `updatedAt` | Timestamps managed by Mongoose |
+
+### Entity Relationship Diagram (ERD)
+
+The diagram below shows the relationships between the three MongoDB collections.
+
+```mermaid
+erDiagram
+    USERS {
+        ObjectId _id PK
+        string name
+        string email UK
+        string password
+        string role
+    }
+
+    INVENTORY_ITEMS {
+        ObjectId _id PK
+        string name
+        string sku UK
+        string description
+        string category
+        int quantity
+        string unit
+        boolean active
+    }
+
+    INVENTORY_REQUESTS {
+        ObjectId _id PK
+        ObjectId item FK
+        ObjectId requestedBy FK
+        int quantity
+        string purpose
+        string status
+        ObjectId reviewedBy FK
+        date reviewedAt
+        string adminNote
+    }
+
+    USERS ||--o{ INVENTORY_REQUESTS : submits
+    INVENTORY_ITEMS ||--o{ INVENTORY_REQUESTS : requested_for
+    USERS o|--o{ INVENTORY_REQUESTS : reviews
+```
+
+### How to read the ER diagram
+
+- A **box** represents a MongoDB collection.
+- `PK` means primary key (`_id`), which uniquely identifies a document.
+- `FK` means a reference to another collection's `_id`.
+- `UK` means unique key/unique constraint; it prevents duplicate values (for example, duplicate email addresses or SKUs).
+- `1:M` means one document can be related to many documents.
+- These are MongoDB document references, not SQL foreign-key constraints.
+
+### Collection relationships
+
+- **User → InventoryRequest:** One user can submit many inventory requests through `requestedBy`.
+- **InventoryItem → InventoryRequest:** One inventory item can appear in many requests through `item`.
+- **User → InventoryRequest (reviewer):** One administrator can review many requests through `reviewedBy`.
 
 ## Critical business rule and stock consistency
 
@@ -196,14 +292,18 @@ This guards the assignment's no-over-request/no-oversell requirement. For deploy
 
 ## Deployment notes
 
-The source is ready to deploy, but live hosting requires your own MongoDB URI and hosting accounts. Suggested setup:
+The application can be deployed using a MongoDB Atlas database, a backend web service, and a frontend static hosting service.
 
 - Deploy `backend/` as a Node web service; set all backend environment variables and set `CLIENT_URL` to the deployed frontend origin.
 - Deploy `frontend/` as a static Vite site; set `VITE_API_URL` to the deployed backend URL plus `/api`.
 - Build command: `npm run build`; publish directory: `dist`.
 - Run `npm run seed:admin` once against the production database using the production admin environment variables.
 
-Live frontend/backend URLs are intentionally not fabricated; add your real deployment URLs here after hosting.
+Add or verify your live deployment URLs here:
+
+- **Frontend:** `https://irms-lilac.vercel.app/`
+- **Backend API:** `https://irms-backend-tf91.onrender.com`
+- **Health check:** `https://irms-backend-tf91.onrender.com/api/health`
 
 ## GitHub submission
 
