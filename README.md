@@ -79,7 +79,7 @@ JWT_EXPIRES_IN=1d
 CLIENT_URL=http://localhost:5173
 ADMIN_NAME=System Administrator
 ADMIN_EMAIL=admin@example.com
-ADMIN_PASSWORD=ChangeThisPassword123!
+ADMIN_PASSWORD=ChangeMe123!
 ```
 
 Use a strong, unique `JWT_SECRET` and admin password. Never commit `.env` files.

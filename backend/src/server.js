@@ -35,6 +35,14 @@ app.use('/api/auth', rateLimit({
   limit: 100
 }));
 
+app.get('/', (req, res) => {
+  res.json({
+    message: 'Welcome to IRMS Backend API',
+    status: 'Running',
+    health: '/api/health'
+  });
+});
+
 app.get('/api/health', (req, res) => {
   res.json({
     status: 'ok',
